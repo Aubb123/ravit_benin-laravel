@@ -1,0 +1,11 @@
+@extends('mobile/layouts/app')
+
+@section('title')
+    Blogs/Index
+@endsection
+
+@section('content')
+    <!-- Actualités  -->
+        @include('mobile/layouts/includes/blogs/mobile-pages-blogs-index')
+    <!-- Actualités  -->
+@endsection

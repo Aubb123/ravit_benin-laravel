@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Image extends Model
+{
+    /** @use HasFactory<\Database\Factories\ImageFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'path_img',
+        'imageable_id',
+        'imageable_type',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $guarded = [
+        'id',
+    ];
+
+    public function imageable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+}
