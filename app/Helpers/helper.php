@@ -175,7 +175,8 @@ if (!function_exists('checkExternalImageExists')) {
 if (!function_exists('get_dashboardDomains')) {
     function get_dashboardDomains()
     {
-        $domains = 'http://127.0.0.1:8001/';
+        // $domains = 'http://127.0.0.1:8001/';
+        $domains = 'https://ravit.bj/';
         return $domains;
     }
 }
