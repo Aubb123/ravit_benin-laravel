@@ -28,6 +28,6 @@ class Municipality extends Model
 
     public function districts(): HasMany
     {
-        return $this->hasMany(District::class);
+        return $this->hasMany(District::where('is_active', true)->class);
     }
 }

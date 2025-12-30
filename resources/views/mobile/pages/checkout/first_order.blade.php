@@ -36,7 +36,7 @@
                                 $isCustomDelivery = isset($orders['delivery_date_option']) && $orders['delivery_date_option'] == 'custom';
                                 
                                 if ($isCustomDelivery && isset($orders['district_id'])) {
-                                    $district = \App\Models\District::find($orders['district_id']);
+                                    $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                                     if ($district) {
                                         $deliveryFee = $district->delivery_amount;
                                     }
@@ -138,7 +138,7 @@
                     
                     if ($isCustomDelivery && isset($orders['district_id'])) {
                         // Récupérer le coût de livraison pour cet arrondissement
-                        $district = \App\Models\District::find($orders['district_id']);
+                        $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                         if ($district) {
                             $deliveryFee = $district->delivery_amount;
                         }
@@ -165,7 +165,7 @@
                         <span class="about text-muted">
                             @if(isset($orders['district_id']))
                                 @php
-                                    $district = \App\Models\District::find($orders['district_id']);
+                                    $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                                 @endphp
                                 @if($district)
                                     {{ $district->name }} : {{ $deliveryFee }} FCFA
@@ -246,7 +246,7 @@
             <!-- Affichage récapitulatif pour date personnalisée -->
             @if(isset($orders['delivery_date_option']) && $orders['delivery_date_option'] == 'custom' && isset($orders['district_id']))
                 @php
-                    $district = \App\Models\District::find($orders['district_id']);
+                    $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                     $customDeliveryFee = $district ? $district->delivery_amount : 0;
                 @endphp
                 @if($customDeliveryFee > 0)
@@ -272,7 +272,7 @@
                         @php
                             $buttonDeliveryFee = 0;
                             if (isset($orders['delivery_date_option']) && $orders['delivery_date_option'] == 'custom' && isset($orders['district_id'])) {
-                                $district = \App\Models\District::find($orders['district_id']);
+                                $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                                 if ($district) {
                                     $buttonDeliveryFee = $district->delivery_amount;
                                 }

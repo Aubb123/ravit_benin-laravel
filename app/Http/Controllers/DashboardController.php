@@ -132,7 +132,7 @@ class DashboardController extends Controller
             if ($order && $order->user_id == $user->id) {
     
                 $other_info = unserialize($orderDeliverie->other_info);
-                $districts = District::all();
+                $districts = District::where('is_active', true)->get();
 
                 // Récupérer les deux première méthode de paiement
                 $paymentMethods = PaymentMethod::where('is_active', true)->orderBy('id', 'ASC')->get()->take(2); // Prendre les deux premiers résultats
@@ -240,7 +240,7 @@ class DashboardController extends Controller
                 }
 
                 // Récupération du district pour le coût
-                $district = District::findOrFail($request->district_id);
+                $district = District::where('is_active', true)->findOrFail($request->district_id);
                 
                 // Mise à jour de la livraison
                 $orderDeliverie->update([

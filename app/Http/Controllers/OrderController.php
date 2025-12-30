@@ -25,7 +25,7 @@ class OrderController extends Controller
 
             if($free_delivery_day){
 
-                $districts = District::all();
+                $districts = District::where('is_active', true)->get();
                 return view('mobile/pages/orders/index', compact('orders', 'free_delivery_day', 'districts'));
 
             }else{

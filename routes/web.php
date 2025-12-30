@@ -20,7 +20,9 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuaranteeController;
+use App\Http\Controllers\AmbassadorController;
 use App\Http\Controllers\WithdrawalController;
+use App\Http\Controllers\BecomeFinancierController;
 use App\Http\Controllers\MerchantApplicationController;
 
 Route::controller(MainController::class)->group(function () {
@@ -228,6 +230,27 @@ Route::middleware('auth', 'verifyUserAccount', 'verifiedUserEmailIsConfirm', 'ch
             });
         });
 
+        // Route ambassadeur
+        Route::prefix('ambassador')->group(function () {
+            Route::controller(AmbassadorController::class)->group(function () {
+                Route::get('/index', 'mobile_ambassador_index')->name('mobile.ambassador.index');
+            });
+        });
+
+        // Route devenir investisseur
+        Route::prefix('become-financiers')->group(function () {
+            Route::controller(BecomeFinancierController::class)->group(function () {
+                Route::get('/index', 'mobile_become_financiers_index')->name('mobile.become.financiers.index');
+                Route::get('/create', 'mobile_become_financiers_create')->name('mobile.become.financiers.create');
+                Route::post('/store', 'mobile_become_financiers_store')->name('mobile.become.financiers.store');
+                Route::get('/show/{token}', 'mobile_become_financiers_show')->name('mobile.become.financiers.show');
+                Route::get('/edit/{token}', 'mobile_become_financiers_edit')->name('mobile.become.financiers.edit');
+                Route::put('/update/{token}', 'mobile_become_financiers_update')->name('mobile.become.financiers.update');
+                Route::delete('/destroy/{token}', 'mobile_become_financiers_destroy')->name('mobile.become.financiers.destroy');
+            });
+        });
+
+        // Dashboard route group
         Route::prefix('dashboard')->group(function () {
             Route::controller(DashboardController::class)->group(function () {
                 Route::get('/index', 'mobile_dashboard_index')->name('mobile.dashboard.index');
@@ -300,7 +323,6 @@ Route::middleware('auth', 'verifyUserAccount', 'verifiedUserEmailIsConfirm', 'ch
                 Route::get('withdrawals/guarantee/show/{token}', 'mobile_withdrawals_guarantee_show')->name('mobile.withdrawals.guarantee.show');
             });
             // Route de gestion caution
-
         });
 
     }); 

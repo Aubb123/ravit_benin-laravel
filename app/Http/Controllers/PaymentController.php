@@ -123,7 +123,7 @@ class PaymentController extends Controller
         if($orders['delivery_date_option'] === 'custom' && !empty($orders['custom_delivery_date'])){
 
             // Récupération du district pour le coût
-            $district = District::findOrFail($orders['district_id']);
+            $district = District::where('is_active', true)->findOrFail($orders['district_id']);
 
             // Récupérer le 1er OrderDeliverie lié à cette commande
             $orderDeliverie = $firstOrderDeliverie;
@@ -411,7 +411,7 @@ class PaymentController extends Controller
                 if($orders['delivery_date_option'] === 'custom' && !empty($orders['custom_delivery_date'])){
 
                     // Récupération du district pour le coût
-                    $district = District::findOrFail($orders['district_id']);
+                    $district = District::where('is_active', true)->findOrFail($orders['district_id']);
 
                     // Récupérer le 1er OrderDeliverie lié à cette commande
                     $orderDeliverie = $firstOrderDeliverie;
@@ -657,7 +657,7 @@ class PaymentController extends Controller
                 if($orders['delivery_date_option'] === 'custom' && !empty($orders['custom_delivery_date'])){
 
                     // Récupération du district pour le coût
-                    $district = District::findOrFail($orders['district_id']);
+                    $district = District::where('is_active', true)->findOrFail($orders['district_id']);
 
                     // Récupérer le 1er OrderDeliverie lié à cette commande
                     $orderDeliverie = $firstOrderDeliverie;
@@ -1052,7 +1052,7 @@ class PaymentController extends Controller
                     if($orders['delivery_date_option'] === 'custom' && !empty($orders['custom_delivery_date'])){
 
                         // Récupération du district pour le coût
-                        $district = District::findOrFail($orders['district_id']);
+                        $district = District::where('is_active', true)->findOrFail($orders['district_id']);
 
                         // Récupérer le 1er OrderDeliverie lié à cette commande
                         $orderDeliverie = $firstOrderDeliverie;
@@ -1309,7 +1309,7 @@ class PaymentController extends Controller
                 if($orders['delivery_date_option'] === 'custom' && !empty($orders['custom_delivery_date'])){
 
                     // Récupération du district pour le coût
-                    $district = District::findOrFail($orders['district_id']);
+                    $district = District::where('is_active', true)->findOrFail($orders['district_id']);
 
                     // Récupérer le 1er OrderDeliverie lié à cette commande
                     $orderDeliverie = $firstOrderDeliverie;

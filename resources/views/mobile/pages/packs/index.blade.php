@@ -44,7 +44,7 @@
                                     
                                     {{-- Description courte --}}
                                     <p class="description  mb-2">
-                                        {!! Str::limit($pack->description, 75) !!}
+                                        {!! Str::limit(strip_tags($pack->description), 75) !!}
                                     </p>
                                     
                                     {{-- Prix --}}

@@ -91,7 +91,7 @@
                     
                     if ($isCustomDelivery && isset($orders['district_id'])) {
                         // Récupérer le coût de livraison pour cet arrondissement
-                        $district = \App\Models\District::find($orders['district_id']);
+                        $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                         if ($district) {
                             $deliveryFee = $district->delivery_amount;
                         }
@@ -119,7 +119,7 @@
                         <span class="about text-muted">
                             @if(isset($orders['district_id']))
                                 @php
-                                    $district = \App\Models\District::find($orders['district_id']);
+                                    $district = \App\Models\District::where('is_active', true)->find($orders['district_id']);
                                 @endphp
                                 @if($district)
                                     {{ $district->name }} : {{ $deliveryFee }} FCFA

@@ -143,7 +143,7 @@ class MobileHelper
 
         // Traitement du prix de livraison
         if($orders['district_id']){
-            $district = District::where('id', $orders['district_id'])->firstOrFail();
+            $district = District::where('is_active', true)->where('id', $orders['district_id'])->firstOrFail();
             $delivery_amount = 0; // Elle demeure 0 FCFA car se sont nos jours de livraison par defaut qui sont sélection
             
             $other_info = serialize($district->toArray());
@@ -201,7 +201,7 @@ class MobileHelper
 
         // Traitement du prix de livraison
         if($orders['district_id']){
-            $district = District::where('id', $orders['district_id'])->firstOrFail();
+            $district = District::where('is_active', true)->where('id', $orders['district_id'])->firstOrFail();
             $delivery_amount = 0; // Elle demeure 0 FCFA car se sont nos jours de livraison par defaut qui sont sélection
             
             $other_info = serialize($district->toArray());
@@ -786,7 +786,7 @@ class MobileHelper
 
         // Si un arrondisement a été sélectionné, ajouter son coût au montant total de la commande
         if (isset($orders['district_id'])) {
-            $district = District::find($orders['district_id']);
+            $district = District::where('is_active', true)->find($orders['district_id']);
             if ($district) {
                 $currentOrderAmount += $district->delivery_amount;
             }

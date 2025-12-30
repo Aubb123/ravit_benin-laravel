@@ -80,11 +80,11 @@
                 </a>
             </li>--}}
             <li>
-                <a class="nav-link @if(request()->routeIs('mobile.become.merchant.index')) active @endif" href="{{ route('mobile.become.merchant.index') }}">
+                <a class="nav-link @if(request()->routeIs('mobile.ambassador.index')) active @endif" href="{{ route('mobile.ambassador.index') }}">
                     <span class="dz-icon">
                         <i class="fi fi-rr-box-open-full"></i>
                     </span>
-                    <span>Devenir fournisseur</span>
+                    <span>Devenir ambassabeur</span>
                 </a>
             </li>
             

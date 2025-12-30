@@ -1,3 +1,5 @@
+fichier créer par moi meme, qui est le contenu exacte du fichier .gitignore
+
 *.log
 .DS_Store
 .env
