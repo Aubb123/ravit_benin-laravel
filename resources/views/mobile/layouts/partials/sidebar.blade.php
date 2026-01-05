@@ -84,7 +84,7 @@
                     <span class="dz-icon">
                         <i class="fi fi-rr-box-open-full"></i>
                     </span>
-                    <span>Devenir ambassabeur</span>
+                    <span>Monétisation</span>
                 </a>
             </li>
             
