@@ -201,7 +201,7 @@
                     <div class="form-check mb-3">
                         <input class="form-check-input @error('terms') is-invalid @enderror" type="checkbox" id="terms" name="terms" value="1" {{ old('terms') ? 'checked' : '' }} required>
                         <label class="form-check-label" for="terms">
-                            J'accepte les <a href="#" class="text-primary" target="_blank">termes et conditions</a> et la <a href="#" class="text-primary" target="_blank">politique de confidentialité</a> <span class="text-danger">*</span>
+                            J'accepte les <a href="{{ route('mobile.terms.and.conditions') }}" class="text-primary" target="_blank">conditions d'utilisation</a> et la <a href="{{ route('mobile.privacy.policy') }}" class="text-primary" target="_blank">politique de confidentialité</a> <span class="text-danger">*</span>
                         </label>
                         @error('terms') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>

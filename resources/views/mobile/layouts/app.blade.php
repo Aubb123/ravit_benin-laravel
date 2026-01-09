@@ -1,6 +1,6 @@
 @include('mobile/layouts/partials/start')
 
-    @unless(in_array(Route::currentRouteName(), ['register', 'login', 'email.verifie.use-otp', 'forgot.password', 'account.blocked', 'forgot.password.verify.otp', 'forgot.password.edit.new.password']))
+    @unless(in_array(Route::currentRouteName(), ['register', 'login', 'email.verifie.use-otp', 'forgot.password', 'account.blocked', 'forgot.password.verify.otp', 'forgot.password.edit.new.password', 'mobile.terms.and.conditions', 'mobile.privacy.policy']))
         <!-- Sidebar -->
         @include('mobile/layouts/partials/sidebar')
         <!-- Sidebar End -->
@@ -9,7 +9,7 @@
     <!-- Nav Floting Start -->
     <div class="dz-nav-floting">
 
-        @unless(in_array(Route::currentRouteName(), ['register', 'login', 'email.verifie.use-otp', 'forgot.password', 'account.blocked', 'forgot.password.verify.otp', 'forgot.password.edit.new.password']))
+        @unless(in_array(Route::currentRouteName(), ['register', 'login', 'email.verifie.use-otp', 'forgot.password', 'account.blocked', 'forgot.password.verify.otp', 'forgot.password.edit.new.password', 'mobile.terms.and.conditions', 'mobile.privacy.policy']))
             <!-- Header -->
             @include('mobile/layouts/partials/header')
             <!-- Header -->
@@ -29,7 +29,7 @@
             </div>
         </main>
 
-        @unless(in_array(Route::currentRouteName(), ['register', 'login', 'email.verifie.use-otp', 'forgot.password', 'account.blocked', 'forgot.password.verify.otp', 'forgot.password.edit.new.password']))
+        @unless(in_array(Route::currentRouteName(), ['register', 'login', 'email.verifie.use-otp', 'forgot.password', 'account.blocked', 'forgot.password.verify.otp', 'forgot.password.edit.new.password', 'mobile.terms.and.conditions', 'mobile.privacy.policy']))
             <!-- Menubar -->
             @include('mobile/layouts/partials/footer_menubar')
             <!-- Menubar -->

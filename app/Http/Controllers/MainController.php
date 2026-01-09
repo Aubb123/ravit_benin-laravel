@@ -69,4 +69,14 @@ class MainController extends Controller
         return view('mobile/pages/become-merchant');
     }
 
+    public function mobile_terms_and_conditions(): View
+    {
+        return view('mobile/pages/terms-and-conditions');
+    }
+
+    public function mobile_privacy_policy(): View
+    {
+        return view('mobile/pages/privacy-policy');
+    }
+
 }

@@ -27,6 +27,8 @@ use App\Http\Controllers\MerchantApplicationController;
 
 Route::controller(MainController::class)->group(function () {
     Route::get('/', 'onboarding')->name('onboarding');
+    Route::get('terms-and-conditions', 'mobile_terms_and_conditions')->name('mobile.terms.and.conditions');
+    Route::get('privacy-policy', 'mobile_privacy_policy')->name('mobile.privacy.policy');
 });
 
 Route::controller(AuthController::class)->group(function () {

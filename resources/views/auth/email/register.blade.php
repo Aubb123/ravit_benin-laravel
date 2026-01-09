@@ -64,10 +64,8 @@
 				<div class="mb-4">
 					<p class="form-text">
 						<input type="checkbox" name="sign_agree_check" id="accept-policy" {{ old('sign_agree_check') ? 'checked' : '' }} required>
-						J'accepte les
-							<a href="#" class="link ms-2">conditions d'utilisation</a>
-						et la
-							<a href="#" class="link ms-2" >politique de confidentialité</a>
+						J'accepte les <a href="{{ route('mobile.terms.and.conditions') }}" class="link">conditions d'utilisation</a>
+						et la <a href="{{ route('mobile.privacy.policy') }}" class="link" >politique de confidentialité</a>
 						.
 					</p>
 					@error('sign_agree_check')<span class="text-danger">{{ $message }}</span> @enderror
