@@ -1,29 +1,30 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AccountDeletionRequestController;
+use App\Http\Controllers\AmbassadorController;
 use App\Http\Controllers\ApiController;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\PayController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BecomeFinancierController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\MainController;
-use App\Http\Controllers\PackController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\ReplyController;
-use App\Http\Controllers\RewardController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepositController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\GuaranteeController;
+use App\Http\Controllers\MainController;
+use App\Http\Controllers\MerchantApplicationController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PackController;
+use App\Http\Controllers\PayController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\GuaranteeController;
-use App\Http\Controllers\AmbassadorController;
+use App\Http\Controllers\ReplyController;
+use App\Http\Controllers\RewardController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\WithdrawalController;
-use App\Http\Controllers\BecomeFinancierController;
-use App\Http\Controllers\MerchantApplicationController;
+use Illuminate\Support\Facades\Route;
 
 Route::controller(MainController::class)->group(function () {
     Route::get('/', 'onboarding')->name('onboarding');
@@ -136,6 +137,15 @@ Route::middleware('auth', 'verifyUserAccount', 'verifiedUserEmailIsConfirm', 'ch
             });
         });
         // End Route users
+
+        // Start route de demande de suppression de compte
+        Route::prefix('account-deletion-request')->group(function () {
+            Route::controller(AccountDeletionRequestController::class)->group(function () {
+                // Route::get('/index', 'mobile_account_deletion_request_index')->name('mobile.account_deletion_request.index');
+                Route::post('/store', 'mobile_account_deletion_request_store')->name('mobile.account_deletion_request.store');
+                Route::post('/cancel', 'mobile_account_deletion_request_cancel')->name('mobile.account_deletion_request.cancel'); // Route pour annuler une demande de suppression de compte en cours
+            });
+        });
 
         // Start Route contacts 
         Route::prefix('contacts')->group(function () {

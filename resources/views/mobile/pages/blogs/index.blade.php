@@ -1,7 +1,7 @@
 @extends('mobile/layouts/app')
 
 @section('title')
-    Blogs/Index
+    Blogs - Listes des actualités
 @endsection
 
 @section('content')

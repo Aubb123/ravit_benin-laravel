@@ -24,250 +24,147 @@ Conditions d'utilisation
         <div class="cgu-content mb-4">
             <p class="text-muted small">
                 <strong>Application RaviT</strong><br>
-                Dernière mise à jour : {{-- date('d/m/Y') --}} 01/01/2026
+                Date d'entrée en vigueur : 01/01/2026
             </p>
 
             <!-- Section 1 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">1. Présentation de RaviT</h6>
+                <h6 class="fw-bold text-primary">1. Acceptation des Conditions</h6>
                 <p>
-                    RaviT est une application mobile de <strong>ravitaillement alimentaire</strong>, permettant aux utilisateurs 
-                    de commander des <strong>produits alimentaires et d'hygiène</strong> et de bénéficier d'un 
-                    <strong>paiement différé</strong> selon des conditions définies.
+                    En utilisant l'application RaviT, vous acceptez expressément les présentes conditions d'utilisation.
                 </p>
-                <p class="small">
-                    L'application RaviT est un produit de <strong>AXE Compagnie</strong>, immatriculée au RCCM sous le numéro 
-                    <strong>RBCOT/17 A 31838</strong>, IFU <strong>0201710010456</strong>.
-                </p>
-                <p class="small">
-                    <i class="feather icon-map-pin me-1"></i> Ilot 1404 – Maison AHOUI, Quartier Houéyiho, Cotonou<br>
-                    <i class="feather icon-phone me-1"></i> 01 96 50 06 69
-                </p>
+                <div class="alert alert-warning" role="alert">
+                    <i class="feather icon-alert-circle me-2"></i>
+                    Si vous n'acceptez pas ces conditions, vous <strong>ne devez pas utiliser</strong> l'application.
+                </div>
             </div>
 
             <!-- Section 2 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">2. Objet des CGU</h6>
+                <h6 class="fw-bold text-primary">2. Description du Service</h6>
                 <p>
-                    Les présentes Conditions Générales d'Utilisation ont pour objet de définir les règles d'accès 
-                    et d'utilisation de l'application RaviT, les droits et obligations des utilisateurs, les conditions 
-                    de commande, de livraison et de paiement.
+                    RaviT fournit des <strong>packs alimentaires et d'hygiène</strong> adaptés à différents profils 
+                    (étudiants, jeunes professionnels, familles, méga-familles) et facilite leur commande, paiement et livraison.
                 </p>
-                <div class="alert alert-warning" role="alert">
-                    <i class="feather icon-alert-circle me-2"></i>
-                    Toute utilisation de l'application implique l'<strong>acceptation pleine et entière</strong> des présentes CGU.
-                </div>
+                <p class="text-muted small">
+                    L'application peut également offrir des fonctionnalités complémentaires liées à la 
+                    gestion des commandes et au suivi des livraisons.
+                </p>
             </div>
 
             <!-- Section 3 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">3. Accès à l'application</h6>
-                <p>L'application RaviT est accessible :</p>
+                <h6 class="fw-bold text-primary">3. Disponibilité des Produits</h6>
                 <ul class="ps-3">
-                    <li>via application mobile (Android)</li>
-                    <li>aux personnes physiques majeures ou mineures sous responsabilité légale</li>
+                    <li>Les produits inclus dans les packs sont sélectionnés selon les stocks et les partenariats établis par RaviT.</li>
                 </ul>
-                <p>Certaines fonctionnalités nécessitent :</p>
-                <ul class="ps-3">
-                    <li>la création d'un compte utilisateur</li>
-                    <li>la validation du numéro de téléphone</li>
-                    <li>des informations exactes et à jour</li>
-                </ul>
+                <div class="alert alert-info mt-2" role="alert">
+                    <i class="feather icon-package me-2"></i>
+                    <strong>Clause sur les marques :</strong> Les marques de produits présentées peuvent être remplacées 
+                    par des marques <strong>équivalentes</strong> si elles ne sont pas disponibles au moment de la préparation 
+                    de votre commande. RaviT s'engage à maintenir un niveau de <strong>qualité et de composition équivalent</strong> 
+                    lors de tout remplacement.
+                </div>
             </div>
 
             <!-- Section 4 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">4. Création de compte utilisateur</h6>
-                <p>Pour créer un compte, l'utilisateur doit fournir :</p>
+                <h6 class="fw-bold text-primary">4. Création et Gestion du Compte</h6>
+                <p>L'utilisation de RaviT peut nécessiter la création d'un compte personnel.</p>
                 <ul class="ps-3">
-                    <li>un nom et prénom</li>
-                    <li>un numéro de téléphone valide</li>
-                    <li>une zone de résidence desservie</li>
-                    <li>toute information jugée nécessaire au bon fonctionnement du service</li>
+                    <li>Vous êtes responsable de la <strong>confidentialité</strong> de vos informations de connexion.</li>
+                    <li>Vous êtes responsable de toutes les activités réalisées via votre compte.</li>
+                    <li>RaviT se réserve le droit de <strong>suspendre ou supprimer</strong> votre compte en cas de violation des présentes conditions.</li>
                 </ul>
-                <p class="text-muted small">
-                    L'utilisateur s'engage à fournir des informations <strong>exactes, sincères et vérifiables</strong>. 
-                    Tout compte est personnel et l'utilisateur est responsable de toute activité réalisée via son compte.
-                </p>
             </div>
 
             <!-- Section 5 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">5. Fonctionnement du service RaviT</h6>
-                <div class="alert alert-info" role="alert">
-                    <i class="feather icon-info me-2"></i>
-                    RaviT ne livre <strong>pas des repas</strong>, mais des <strong>produits alimentaires et d'hygiène</strong> 
-                    sous forme de packs ou de commandes personnalisées.
-                </div>
-                <p>Le service repose sur :</p>
+                <h6 class="fw-bold text-primary">5. Commandes et Paiement</h6>
                 <ul class="ps-3">
-                    <li>la livraison de produits à domicile ou en point de retrait</li>
-                    <li>un paiement différé (crédit) accordé selon le profil utilisateur</li>
-                    <li>un système de score de crédit interne</li>
+                    <li>Les commandes sont soumises à la disponibilité des produits et à la confirmation de paiement.</li>
+                    <li>Les informations de paiement fournies doivent être <strong>exactes et à jour</strong>.</li>
+                    <li>Les frais applicables sont clairement indiqués avant la finalisation de la commande.</li>
                 </ul>
             </div>
 
             <!-- Section 6 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">6. Commande et livraison</h6>
-                <p><strong>6.1 Commande</strong></p>
-                <p>L'utilisateur sélectionne un pack ou des produits disponibles, valide sa commande et choisit le mode de livraison.</p>
-                
-                <p class="mt-3"><strong>6.2 Livraison</strong></p>
-                <p>La livraison est assurée dans les zones suivantes :</p>
-                <ul class="ps-3">
-                    <li><i class="feather icon-map-pin me-1 text-success"></i> Cotonou</li>
-                    <li><i class="feather icon-map-pin me-1 text-success"></i> Abomey-Calavi et environs</li>
-                </ul>
+                <h6 class="fw-bold text-primary">6. Livraison</h6>
+                <p>
+                    RaviT met tout en œuvre pour assurer la livraison dans les délais indiqués, mais ne peut 
+                    <strong>garantir un délai exact</strong> en cas de contraintes logistiques.
+                </p>
                 <p class="text-muted small">
-                    Les délais sont indiqués lors de la commande. L'utilisateur doit fournir une 
-                    <strong>adresse claire, accessible et exacte</strong>. Tout retard dû à une adresse erronée 
-                    ou à l'absence de l'utilisateur engage sa responsabilité.
+                    Tout retard ou incident de livraison sera traité conformément aux procédures internes 
+                    et aux lois en vigueur.
                 </p>
             </div>
 
             <!-- Section 7 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">7. Paiement, crédit et caution</h6>
-                <p><strong>7.1 Principe du crédit</strong></p>
-                <p>
-                    RaviT permet à l'utilisateur de recevoir ses produits <strong>avant paiement intégral</strong>, 
-                    avec un délai pouvant aller jusqu'à <strong>30 jours</strong>, selon son profil.
-                </p>
-                
-                <p class="mt-3"><strong>7.2 Absence de caution séparée</strong></p>
-                <div class="alert alert-success" role="alert">
-                    <i class="feather icon-check-circle me-2"></i>
-                    L'utilisateur <strong>n'a pas besoin de déposer une caution distincte</strong> avant de commander. 
-                    Le montant de la première commande est automatiquement crédité sur le compte utilisateur et fait office de caution.
-                </div>
-                
-                <p class="mt-3"><strong>7.3 Compte utilisateur</strong></p>
-                <p>
-                    Le coût de la commande est versé sur le <strong>compte RaviT</strong> de l'utilisateur et utilisé 
-                    comme garantie jusqu'au règlement complet.
-                </p>
+                <h6 class="fw-bold text-primary">7. Responsabilités</h6>
+                <ul class="ps-3">
+                    <li>
+                        RaviT fournit les services <strong>"tels quels"</strong> et n'est pas responsable des 
+                        dommages indirects ou imprévus liés à l'utilisation de l'application.
+                    </li>
+                    <li>
+                        RaviT garantit que les produits proposés respectent les 
+                        <strong>normes sanitaires et de qualité</strong> locales.
+                    </li>
+                </ul>
             </div>
 
             <!-- Section 8 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">8. Délais, échéances et défaut de paiement</h6>
+                <h6 class="fw-bold text-primary">8. Modification des Conditions</h6>
                 <p>
-                    Un <strong>compte à rebours automatique</strong> du délai de paiement est visible dans le tableau de bord, 
-                    rubrique <strong>"Mes commandes"</strong>.
+                    RaviT peut modifier les présentes conditions à tout moment. Les mises à jour seront 
+                    publiées sur l'application et votre <strong>utilisation continue</strong> constitue 
+                    votre acceptation des nouvelles conditions.
                 </p>
-                <ul class="ps-3">
-                    <li><i class="feather icon-check text-success me-1"></i> En cas de paiement dans les délais : score de crédit amélioré</li>
-                    <li><i class="feather icon-alert-triangle text-warning me-1"></i> En cas de retard : la caution peut être utilisée pour remboursement</li>
-                    <li><i class="feather icon-x-circle text-danger me-1"></i> En cas de retards répétés : réduction ou suspension du crédit</li>
-                </ul>
             </div>
 
             <!-- Section 9 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">9. Score de crédit</h6>
+                <h6 class="fw-bold text-primary">9. Propriété Intellectuelle</h6>
                 <p>
-                    RaviT attribue un <strong>score de crédit interne</strong> basé notamment sur :
+                    Tous les contenus de l'application, y compris les textes, images, logos et marques, 
+                    sont la <strong>propriété exclusive de RaviT</strong> ou de ses partenaires.
                 </p>
-                <ul class="ps-3">
-                    <li>le respect des délais de paiement</li>
-                    <li>la régularité des commandes</li>
-                    <li>le comportement global sur la plateforme</li>
-                </ul>
-                <p>Un bon score permet :</p>
-                <ul class="ps-3">
-                    <li><i class="feather icon-trending-up text-success me-1"></i> d'augmenter le plafond de crédit</li>
-                    <li><i class="feather icon-gift text-primary me-1"></i> d'accéder à des avantages supplémentaires</li>
-                </ul>
+                <div class="alert alert-warning" role="alert">
+                    <i class="feather icon-lock me-2"></i>
+                    Toute utilisation non autorisée est <strong>strictement interdite</strong>.
+                </div>
             </div>
 
             <!-- Section 10 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">10. Annulation de commande</h6>
-                <p>Une commande peut être annulée :</p>
-                <ul class="ps-3">
-                    <li>avant préparation ou expédition</li>
-                    <li>en cas d'indisponibilité majeure</li>
-                    <li>en cas de force majeure</li>
-                </ul>
-                <p class="text-muted small">
-                    Une commande déjà livrée ne peut être annulée sauf cas exceptionnel validé par RaviT.
-                </p>
+                <h6 class="fw-bold text-primary">10. Protection des Données</h6>
+                <div class="alert alert-info" role="alert">
+                    <i class="feather icon-shield me-2"></i>
+                    RaviT collecte et utilise vos données personnelles conformément à sa 
+                    <strong>Politique de Confidentialité</strong>, disponible dans l'application.
+                </div>
             </div>
 
             <!-- Section 11 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">11. Responsabilités</h6>
-                <p><strong>11.1 Responsabilité de RaviT</strong></p>
-                <p>RaviT s'engage à fournir des produits conformes, respecter les délais annoncés dans la mesure du possible et assurer un service sécurisé.</p>
-                
-                <p class="mt-3"><strong>11.2 Responsabilité de l'utilisateur</strong></p>
-                <p>L'utilisateur est responsable des informations fournies, de la disponibilité lors de la livraison et du respect des échéances de paiement.</p>
+                <h6 class="fw-bold text-primary">11. Résiliation</h6>
+                <p>
+                    RaviT se réserve le droit de <strong>suspendre ou de résilier</strong> votre accès 
+                    en cas de non-respect des présentes conditions.
+                </p>
             </div>
 
             <!-- Section 12 -->
             <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">12. Données personnelles</h6>
+                <h6 class="fw-bold text-primary">12. Loi Applicable et Juridiction</h6>
                 <p>
-                    RaviT collecte certaines données uniquement pour le bon fonctionnement du service et l'amélioration 
-                    de l'expérience utilisateur.
+                    Les présentes conditions sont régies par les <strong>lois de la République du Bénin</strong>. 
+                    Tout litige sera soumis aux <strong>tribunaux compétents du Bénin</strong>.
                 </p>
-                <div class="alert alert-info" role="alert">
-                    <i class="feather icon-shield me-2"></i>
-                    <strong>Aucune géolocalisation précise n'est effectuée.</strong> Les données ne sont ni vendues ni cédées 
-                    à des tiers non autorisés.
-                </div>
-            </div>
-
-            <!-- Section 13 -->
-            <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">13. Programme de parrainage et récompenses</h6>
-                <p>Le parrainage :</p>
-                <ul class="ps-3">
-                    <li>est limité à un seul niveau</li>
-                    <li>est calculé sur les <strong>bénéfices</strong>, jamais sur le chiffre d'affaires</li>
-                    <li>peut donner lieu à des récompenses en nature, points ou espèces</li>
-                </ul>
-                <p class="text-muted small">Les modalités peuvent évoluer à tout moment.</p>
-            </div>
-
-            <!-- Section 14 -->
-            <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">14. Suspension et résiliation</h6>
-                <p>RaviT se réserve le droit de :</p>
-                <ul class="ps-3">
-                    <li>suspendre un compte en cas d'abus</li>
-                    <li>résilier définitivement un compte en cas de fraude ou non-respect grave des CGU</li>
-                </ul>
-            </div>
-
-            <!-- Section 15 -->
-            <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">15. Modification des CGU</h6>
-                <p>
-                    RaviT peut modifier les présentes CGU à tout moment. Les utilisateurs seront informés via 
-                    l'application ou le site.
-                </p>
-            </div>
-
-            <!-- Section 16 -->
-            <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">16. Droit applicable et juridiction compétente</h6>
-                <p>
-                    Les présentes CGU sont régies par le <strong>droit béninois</strong>. 
-                    Tout litige relève de la compétence du <strong>Tribunal de commerce</strong>.
-                </p>
-            </div>
-
-            <!-- Section 17 - Contact -->
-            <div class="cgu-section mb-4">
-                <h6 class="fw-bold text-primary">17. Contact</h6>
-                <p>Pour toute question :</p>
-                <ul class="list-unstyled">
-                    <li><i class="feather icon-phone me-2 text-success"></i> (229) 01 96 50 06 69 / 01 41 18 68 08</li>
-                    <li><i class="feather icon-globe me-2 text-primary"></i> mobile.ravit.bj</li>
-                    <li><i class="feather icon-globe me-2 text-primary"></i> ravitbenin.com</li>
-                </ul>
             </div>
 
             <!-- Acceptation -->

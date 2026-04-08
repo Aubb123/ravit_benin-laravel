@@ -91,9 +91,30 @@
                     <div class="col-12">
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="d-flex align-items-center">
-                                <a href="{{ route('mobile.users.edit') }}" class="btn btn-primary">Éditer</a>
+                                <a href="{{ route('mobile.users.edit') }}" class="btn btn-primary m-1">Éditer</a>
+
+                                <!-- Si l'utilisateur a une demande de suppression de compte en cours -->
+                                @if($user->accountDeletionRequests()->whereIn('status', ['pending', 'approved'])->exists())
+                                    <a href="{{ route('mobile.account_deletion_request.cancel') }}" class="btn btn-warning m-1" onclick="event.preventDefault(); document.getElementById('account-deletion-cancel-form').submit();">Annuler la demande de suppression</a>
+                                    <form id="account-deletion-cancel-form" action="{{ route('mobile.account_deletion_request.cancel') }}" method="POST" class="d-none">
+                                        @csrf
+                                        @method('POST')
+                                    </form>
+                                @else
+                                    <a href="#" class="btn btn-danger m-1" onclick="event.preventDefault(); document.getElementById('account-deletion-form').submit();">Demande de suppression de compte</a>
+                                    <form id="account-deletion-form" action="{{ route('mobile.account_deletion_request.store') }}" method="POST" class="d-none">
+                                        @csrf
+                                        @method('POST')
+                                    </form>
+                                @endif
+                                
                             </div>
                         </div>
+
+                        <!-- Bouton de demande de suppression de compte -->
+                        <div class="d-flex align-items-center mt-3">
+                        </div>
+
                     </div>
 
                 </div>
