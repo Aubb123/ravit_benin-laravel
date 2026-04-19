@@ -31,11 +31,11 @@ class CheckExpiredOrders
                      // Calculer le reste à payer
                     $remainingAmount = $order->payment_status == 'in_progress' ? $order->amount_total - $order->amount_paid : $order->amount_total;
 
-                    // Vérifié si la caution du client est suffisante
-                    // Calcule du reste de la caution
+                    // Vérifié si le crédit actif du client est suffisante
+                    // Calcule du reste du crédit actif
                     $remainingCaution = $order->user->caution_balance - $remainingAmount;
                     if ($remainingCaution < 0) {
-                        // Si la caution est insuffisante, on peut choisir de ne pas procéder
+                        // Si le crédit actif est insuffisant, on peut choisir de ne pas procéder
                         // Logique pour gérer les comptes bloqués
 
                         // Si le compte est actif
@@ -48,7 +48,7 @@ class CheckExpiredOrders
                             // Logique pour gérer les comptes bloqués
                             // BlockedUser::create([
                             //     'user_id' => $order->user->id,
-                            //     'reason' => 'Solde de caution insuffisant',
+                            //     'reason' => 'Solde du crédit actif insuffisant',
                             //     'created_at' => getDateTime(),
                             //     'updated_at' => getDateTime(),
                             // ]);
@@ -64,7 +64,7 @@ class CheckExpiredOrders
     
                     Transaction::create([
                         'user_id' => $order->user->id,
-                        'payment_method_id' => 1, // Caution
+                        'payment_method_id' => 1, // crédit actif
                         'order_id' => $order->id,
                         'transaction_id' => null,
                         'transaction_status' => null,
@@ -102,10 +102,10 @@ class CheckExpiredOrders
                         ]);
                     }
     
-                    // Défalquer le montant de la commande de la caution de l'utilisateur
+                    // Défalquer le montant de la commande de la crédit actif de l'utilisateur
                     $orderUser = $order->user;
                     if ($orderUser) {
-                        // Défalquer le montant de la commande de la caution de l'utilisateur
+                        // Défalquer le montant de la commande de la crédit actif de l'utilisateur
                         $orderUser->caution_balance -= $remainingAmount;
                         $orderUser->updated_at = getDateTime();
                         $orderUser->save();
@@ -121,7 +121,7 @@ class CheckExpiredOrders
                             // Logique pour gérer les comptes bloqués
                             // BlockedUser::create([
                             //     'user_id' => $orderUser->id,
-                            //     'reason' => 'Solde de caution insuffisant',
+                            //     'reason' => 'Solde du crédit actif insuffisant',
                             //     'created_at' => getDateTime(),
                             //     'updated_at' => getDateTime(),
                             // ]);

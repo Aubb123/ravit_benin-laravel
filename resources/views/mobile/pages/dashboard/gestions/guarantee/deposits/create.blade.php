@@ -77,7 +77,7 @@
         </div>
     @else
         <div class="account-section">
-            <h4>Faites des dépôts sur votre caution facilement avec MTN Mobile Money</h4>
+            <h4>Faites des dépôts sur votre crédit actif facilement avec MTN Mobile Money</h4>
             <form class="m-b20" method="POST" action="{{ route('mobile.deposits.guarantee.store') }}">
                 @csrf
                 <div class="mb-4">

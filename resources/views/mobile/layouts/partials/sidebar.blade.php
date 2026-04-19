@@ -84,7 +84,7 @@
                     <span class="dz-icon">
                         <i class="fi fi-rr-box-open-full"></i>
                     </span>
-                    <span>Monétisation</span>
+                    <span>Devenir partenaire</span>
                 </a>
             </li>
             

@@ -115,7 +115,7 @@
                 </div>
                 <div class="col-6">
                     <span class="fw-bold">
-                        Dépôt sur caution
+                        Dépôt sur le crédit actif
                     </span>
                 </div>
             </div>

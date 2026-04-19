@@ -56,7 +56,7 @@
                                     
                                     {{ $paymentMethod->name }}
 
-                                    <!-- Montant disponible en caution -->
+                                    <!-- Montant disponible en crédit actif -->
                                     @if($paymentMethod->id == 1) ==> ({{ getUserAuth()->caution_balance . ' FCFA disponible' }}) @endif
                                     <!-- Montant disponible en solde -->
                                     @if($paymentMethod->id == 2) ==> ({{ getUserAuth()->balance . ' FCFA disponible' }}) @endif

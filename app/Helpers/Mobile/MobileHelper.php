@@ -360,9 +360,9 @@ class MobileHelper
                 ]);
                 
                 // Garder les traces de remboursement du montant déjà payé sur la caution
-                $type = 'Remboursement du montant déjà payé sur la caution';
+                $type = 'Remboursement du montant déjà payé sur votre crédit actif';
                 $amount = +$order->amount_paid;
-                $description = "Remboursement du montant déjà payé sur la caution - Annulation de la commande {Token Order : $order->token}";
+                $description = "Remboursement du montant déjà payé sur votre crédit actif - Annulation de la commande {Token Order : $order->token}";
                 $details = [
                     'perishable_cost' => null,
                     'delivery_refund' => null,
@@ -384,10 +384,10 @@ class MobileHelper
             $message = "Livraison annulée avec succès sans aucune pénalité ! ";
 
             if ($cautionAdded > 0) {
-                $message .= "{$cautionAdded} FCFA ont été remboursés sur votre caution (montant déjà payé). ";
+                $message .= "{$cautionAdded} FCFA ont été remboursés sur votre crédit actif (montant déjà payé). ";
             }
             if ($deliveryRefund > 0) {
-                $message .= "Les frais de livraison ({$deliveryRefund} FCFA) ont été remboursés sur votre caution. ";
+                $message .= "Les frais de livraison ({$deliveryRefund} FCFA) ont été remboursés sur votre crédit actif. ";
             }
             
             $message .= "Votre commande a été annulée dans son intégralité.";
@@ -416,13 +416,13 @@ class MobileHelper
                     $perishableLoss += $item['subtotal'];
                 }
                 
-                // Déduire de la caution
+                // Déduire de la caution/crédit actif
                 $user->decrement('caution_balance', $perishableLoss);
                 
-                // Garder les traces du montant déduit de la caution
-                $type = 'Déduction du coût des produits périssables de la caution';
+                // Garder les traces du montant déduit de la caution/crédit actif
+                $type = 'Déduction du coût des produits périssables de votre crédit actif';
                 $amount = -$perishableLoss;
-                $description = "Déduction du coût des produits périssables de la caution - Annulation de la commande {Token Order : $order->token}";
+                $description = "Déduction du coût des produits périssables de votre crédit actif - Annulation de la commande {Token Order : $order->token}";
                 $details = [
                     'perishable_cost' => -$perishableLoss,
                     'delivery_refund' => null,
@@ -463,10 +463,10 @@ class MobileHelper
                     'updated_at' => getDateTime(),
                 ]);
                 
-                // Garder les traces du montant déjà payé et qui a été remboursé sur la caution
-                $type = 'Remboursement du montant déjà payé sur la caution';
+                // Garder les traces du montant déjà payé et qui a été remboursé sur la caution/crédit actif
+                $type = 'Remboursement du montant déjà payé sur votre crédit actif';
                 $amount = +$order->amount_paid;
-                $description = "Remboursement du montant déjà payé sur la caution - Annulation de la commande {Token Order : $order->token}";
+                $description = "Remboursement du montant déjà payé sur votre crédit actif - Annulation de la commande {Token Order : $order->token}";
                 $details = [
                     'perishable_cost' => null,
                     'delivery_refund' => null,
@@ -488,15 +488,15 @@ class MobileHelper
             $message = "Commande annulée avec application des pénalités. ";
 
             if ($perishableLoss > 0) {
-                $message .= "{$perishableLoss} FCFA ont été déduits de votre caution (produits périssables). ";
+                $message .= "{$perishableLoss} FCFA ont été déduits de votre crédit actif (produits périssables). ";
             }
             
             if ($penaltyAmount > 0) {
-                $message .= "{$penaltyAmount} FCFA ont été déduits de votre caution (pénalité d'annulation de 10%). ";
+                $message .= "{$penaltyAmount} FCFA ont été déduits de votre crédit actif (pénalité d'annulation de 10%). ";
             }
             
             if ($cautionAdded > 0) {
-                $message .= "{$cautionAdded} FCFA ont été remboursés sur votre caution (montant déjà payé). ";
+                $message .= "{$cautionAdded} FCFA ont été remboursés sur votre crédit actif (montant déjà payé). ";
             }
             
             if ($orderDeliverie->delivery_amount > 0) {
@@ -525,7 +525,7 @@ class MobileHelper
         return $message;
     }
 
-    // Fonction qui permet d'annuler une livraison déjà payée avec remboursement sur la caution
+    // Fonction qui permet d'annuler une livraison déjà payée avec remboursement sur la caution/crédit actif et application de pénalités
     public static function cancelOrderPaid($orderDeliverie)
     {
         // Récupérer l'utilisateur connecté  
@@ -552,13 +552,13 @@ class MobileHelper
                 'updated_at' => getDateTime(),
             ]);
             
-            // 2. Rembourser le montant de la commande sur la caution (si payé)
+            // 2. Rembourser le montant de la commande sur la caution/crédit actif (si payé)
             if ($amountAlreadyPaid > 0) {
                 $user->increment('caution_balance', $amountAlreadyPaid);
                 $totalRefunded += $amountAlreadyPaid;
                 
                 // Logger le remboursement du montant de la commande
-                $type = 'Remboursement du montant de la commande sur la caution';
+                $type = 'Remboursement du montant de la commande sur votre crédit actif';
                 $amount = +$amountAlreadyPaid;
                 $description = "Remboursement intégral du montant de la commande - Annulation livraison pending {Token OrderDeliverie : $orderDeliverie->token}";
                 $details = [
@@ -570,13 +570,13 @@ class MobileHelper
                 logOrderCancellation($user, $type, $amount, $description, $orderDeliverie, $order, $details);
             }
             
-            // 3. Rembourser les frais de livraison sur la caution (si payés)
+            // 3. Rembourser les frais de livraison sur la caution/crédit actif (si payés)
             if ($deliveryAmountPaid > 0) {
                 $user->increment('caution_balance', $deliveryAmountPaid);
                 $totalRefunded += $deliveryAmountPaid;
                 
                 // Logger le remboursement des frais de livraison
-                $type = 'Remboursement des frais de livraison sur la caution';
+                $type = 'Remboursement des frais de livraison sur votre crédit actif';
                 $amount = +$deliveryAmountPaid;
                 $description = "Remboursement intégral des frais de livraison - Annulation livraison pending {Token OrderDeliverie : $orderDeliverie->token}";
                 $details = [
@@ -602,7 +602,7 @@ class MobileHelper
             $message = "Livraison annulée avec succès sans aucune pénalité ! ";
             
             if ($totalRefunded > 0) {
-                $message .= "Vous avez été remboursé de {$totalRefunded} FCFA sur votre caution";
+                $message .= "Vous avez été remboursé de {$totalRefunded} FCFA sur votre crédit actif";
                 
                 $details = [];
                 if ($amountAlreadyPaid > 0) {
@@ -635,7 +635,7 @@ class MobileHelper
             if ($deliveryLost > 0) {
                 // Logger la perte des frais de livraison
                 $type = 'Perte des frais de livraison (non remboursables)';
-                $amount = 0; // Pas de mouvement de caution, c'est juste une perte
+                $amount = 0; // Pas de mouvement de caution/crédit actif, c'est juste une perte
                 $description = "Frais de livraison non remboursables - Annulation après statut pending {Token OrderDeliverie : $orderDeliverie->token}";
                 $details = [
                     'order_amount_refunded' => null,
@@ -696,13 +696,13 @@ class MobileHelper
             // Remboursement net = max(0, montant brut - retenues)
             $netRefund = max(0, $grossRefund - $totalDeductions);
             
-            // 6. Rembourser le montant NET sur la caution (si > 0)
+            // 6. Rembourser le montant NET sur la caution/crédit actif (si > 0)
             if ($netRefund > 0) {
                 $user->increment('caution_balance', $netRefund);
                 $totalRefunded = $netRefund;
                 
                 // Logger le remboursement net
-                $type = 'Remboursement net sur la caution (après retenues)';
+                $type = 'Remboursement net sur votre crédit actif (après retenues)';
                 $amount = +$netRefund;
                 $description = "Remboursement net après application des pénalités - Annulation {Token Order : $order->token}";
                 $details = [
@@ -748,7 +748,7 @@ class MobileHelper
             
             // Remboursement
             if ($netRefund > 0) {
-                $message .= "Vous avez été remboursé de {$netRefund} FCFA sur votre caution (montant net après retenues). ";
+                $message .= "Vous avez été remboursé de {$netRefund} FCFA sur votre crédit actif (montant net après retenues). ";
             } else {
                 $message .= "Aucun remboursement n'a été effectué car les pénalités dépassent le montant payé. ";
             }

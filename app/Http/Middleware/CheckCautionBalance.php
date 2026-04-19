@@ -16,15 +16,15 @@ class CheckCautionBalance
     public function handle(Request $request, Closure $next): Response
     {
 
-        // Middleware qui permet de vérifier si la caution d'un utilisateur est inférieur au montant due
+        // Middleware qui permet de vérifier si le crédit actif d'un utilisateur est inférieur au montant due
 
         // Récupérer l'utilisateur authentifié
         $user = getUserAuth();
 
-        // Récupérer le solde de la caution
+        // Récupérer le montant du crédit actif
         $caution_balance = $user->caution_balance;
 
-        // Récupérer le montant TOTAL dû
+        // Récupérer le montant TOTAL à payer
         $amountDue = get_totalAmountDue()['unpaidOrders'];
 
             if ($caution_balance < $amountDue) {
@@ -37,7 +37,7 @@ class CheckCautionBalance
                 // Logique pour gérer les comptes bloqués
                 // BlockedUser::create([
                 //     'user_id' => $order->user->id,
-                //     'reason' => 'Solde de caution insuffisant',
+                //     'reason' => 'Solde du crédit actif insuffisant',
                 //     'created_at' => getDateTime(),
                 //     'updated_at' => getDateTime(),
                 // ]);

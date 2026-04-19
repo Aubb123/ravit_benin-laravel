@@ -6,7 +6,7 @@
 
 @section('content')
     <div class="account-section">
-        <h4>Effectuez une demande de retrait de votre caution</h4>
+        <h4>Effectuez une demande de retrait de votre crédit actif</h4>
         <form class="m-b20" method="POST" action="{{ route('mobile.withdrawals.guarantee.store') }}">
             @csrf
             <div class="mb-4">

@@ -18,9 +18,22 @@
                             <strong>Comment fonctionne votre première commande :</strong>
                         </p>
                         <ul class="mb-2" style="font-size: 14px; line-height: 1.5; padding-left: 15px;">
-                            <li>Le coût de votre première commande <strong>({{ $orders['totalPrice'] }} FCFA)</strong> sert directement de caution et est versé sur votre compte. Vous disposez de l'échéance convenue pour payé votre rythme</li>
+                            
+                            {{--<li>
+                                Le coût de votre première commande 
+                                <strong>({{ $orders['totalPrice'] }} FCFA)</strong> 
+                                sert directement de crédit actif et est versé sur votre compte. Vous disposez de l'échéance convenue pour payé votre rythme
+                            </li>--}}
+
+                            <li>
+                                Le paiement de votre première commande <strong>({{ $orders['totalPrice'] }} FCFA)</strong> active votre compte crédit et vous permet d'avoir accès au paiement flexible. 
+                                Vous pouvez régler votre commande progressivement, dans un délai d'un mois. 
+                                <strong>Le montant de votre première commande <strong>({{ $orders['totalPrice'] }} FCFA)</strong> est automatiquement versé sur votre crédit actif.</strong>
+                                Si le paiement n'est pas complété dans ce délai, c'est en ce moment qu'on prélève automatiquement le montant restant sur votre crédit actif.
+                            </li>
+
                             <!-- <li>Vous disposez d <strong>30 jours</strong> pour effectuer le paiement</li> -->
-                            <!-- <li>Si vous payez le crédit avant l'échéance convenue, la caution reste intacte et vous disposez</li> -->
+                            <!-- <li>Si vous payez le crédit avant l'échéance convenue, le crédit actif reste intact et vous disposez</li> -->
                         </ul>
                         {{--<p class="alert alert-success"><b class="fs-6 text-dark"> </b></p>--}}
                         
@@ -45,7 +58,7 @@
                             @if($deliveryFee > 0)
                                 ({{ $deliveryFee }} FCFA)
                             @endif
-                            sont à régler séparément et ne sont pas couverts par la caution.
+                            sont à régler séparément et ne sont pas couverts par le crédit actif.
                         </div>
                         --}}
                     </div>
@@ -175,16 +188,16 @@
                     </li>
                 @endif
                 
-                <!-- Nouvelle section récapitulatif caution -->
+                <!-- Nouvelle section récapitulatif caution/crédit actif -->
                 <li class="border-top pt-2 bg-light p-2 rounded">
                     <div class="row">
                         <div class="col-12 mb-2">
-                            <span class="name font-16 font-w600 text-primary">💰 Récapitulatif caution</span>
+                            <span class="name font-16 font-w600 text-primary">💰 Récapitulatif crédit actif</span>
                         </div>
                         <div class="col-12">
                             <div style="font-size: 14px;">
                                 <div class="d-flex justify-content-between mb-1">
-                                    <span>Montant versé en caution :</span>
+                                    <span>Montant versé sur le crédit actif :</span>
                                     <span class="font-w600">{{ $orders['totalPrice'] }} FCFA</span>
                                 </div>
                                 @if($deliveryFee > 0)
@@ -194,7 +207,7 @@
                                 </div>
                                 @endif
                                 <div class="d-flex justify-content-between border-top pt-1">
-                                    <span class="text-muted">Délai de paiement :</span>
+                                    <span class="text-muted">Délai restant :</span>
                                     <span class="text-success font-w600">30 jours</span>
                                 </div>
                             </div>
@@ -279,9 +292,9 @@
                             }
                         @endphp
                         @if($buttonDeliveryFee > 0)
-                            Caution: {{ $orders['totalPrice'] }} FCFA | Livraison: {{ $buttonDeliveryFee }} FCFA
+                            Crédit actif: {{ $orders['totalPrice'] }} FCFA | Livraison: {{ $buttonDeliveryFee }} FCFA
                         @else
-                            Montant en caution: {{ $orders['totalPrice'] }} FCFA
+                            Montant en crédit actif: {{ $orders['totalPrice'] }} FCFA
                         @endif
                     </small>
                 </button>

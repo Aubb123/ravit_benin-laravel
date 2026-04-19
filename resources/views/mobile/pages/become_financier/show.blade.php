@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <!-- Carte principale -->
+        <!-- Carte -->
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-body p-0">
                 <!-- En-tête de la carte -->

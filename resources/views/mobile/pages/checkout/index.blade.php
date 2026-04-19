@@ -193,7 +193,7 @@
                             Payé à crédit
                         </label>
                         <div class="mt-2 text-muted" style="font-size: 14px;">
-                            <strong>Payé à crédit :</strong> Cela vous permettra de régler votre commande plus tard, et petit à petit. Elle peut être annulée à tout moment et est subventionnée par votre caution.
+                            <strong>Payé à crédit :</strong> Cela vous permettra de régler votre commande plus tard, et petit à petit. Elle peut être annulée à tout moment et est subventionnée par votre crédit actif.
                         </div>
                     </div>
                     <div class="form-check p-3 border rounded bg-light">

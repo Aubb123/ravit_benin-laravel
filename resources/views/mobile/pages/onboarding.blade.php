@@ -90,7 +90,7 @@
                                         </div>
                                         <div class="slide-content">
                                             <h3 class="dz-title" data-swiper-parallax="-300">Payez à crédit en toute sécurité</h3>
-                                            <p data-swiper-parallax="-100">Profitez de nos packs alimentaires même sans argent immédiat. Votre caution garantit vos commandes pour plus de flexibilité.</p>
+                                            <p data-swiper-parallax="-100">Profitez de nos packs alimentaires même sans argent immédiat. Votre crédit actif garantit vos commandes pour plus de flexibilité.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -162,7 +162,7 @@
                                         </div>
                                         <div class="slide-content">
                                             <h3 class="dz-title" data-swiper-parallax="-300">Suivez vos commandes et performances</h3>
-                                            <p data-swiper-parallax="-100">Gérez vos commandes, votre caution et vos gains d'affiliation depuis un tableau de bord intuitif et complet.</p>
+                                            <p data-swiper-parallax="-100">Gérez vos commandes, votre crédit actif et vos gains d'affiliation depuis un tableau de bord intuitif et complet.</p>
                                         </div>
                                     </div>
                                 </div>

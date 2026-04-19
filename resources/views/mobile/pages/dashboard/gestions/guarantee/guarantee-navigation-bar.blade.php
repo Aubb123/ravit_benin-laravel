@@ -6,7 +6,7 @@
 
 @section('content')
 
-    <h4>Gestion caution</h4>
+    <h4>Gestion crédit actif</h4>
 
     @include('mobile/layouts/includes/dashboard/gestions/guarantee/box-guarantee')
 

@@ -297,7 +297,7 @@ Route::middleware('auth', 'verifyUserAccount', 'verifiedUserEmailIsConfirm', 'ch
                 Route::get('/pay/navigation_bar', 'mobile_pay_navigation_bar')->name('mobile.pay.navigation_bar');
             });
 
-            // Route de gestion du solde principale
+            // Route de gestion du solde
             Route::controller(DepositController::class)->group(function () {
                 Route::get('deposits/pay/index', 'mobile_deposits_pay_index')->name('mobile.deposits.pay.index');
                 Route::get('deposits/pay/create', 'mobile_deposits_pay_create')->name('mobile.deposits.pay.create');
@@ -311,13 +311,13 @@ Route::middleware('auth', 'verifyUserAccount', 'verifiedUserEmailIsConfirm', 'ch
                 Route::post('withdrawals/pay/store', 'mobile_withdrawals_pay_store')->name('mobile.withdrawals.pay.store');
                 Route::get('withdrawals/pay/show/{token}', 'mobile_withdrawals_pay_show')->name('mobile.withdrawals.pay.show');
             });
-            // Route de gestion du solde principale
+            // Route de gestion du solde
 
             Route::controller(GuaranteeController::class)->group(function () {
                 Route::get('/guarantee/navigation_bar', 'mobile_guarantee_navigation_bar')->name('mobile.guarantee.navigation_bar');
             });
 
-            // Route de gestion caution
+            // Route de gestion crédit actif
             Route::controller(DepositController::class)->group(function () {
                 Route::get('/deposits/guarantee/index', 'mobile_deposits_guarantee_index')->name('mobile.deposits.guarantee.index');
                 Route::get('/deposits/guarantee/create', 'mobile_deposits_guarantee_create')->name('mobile.deposits.guarantee.create');
@@ -334,7 +334,7 @@ Route::middleware('auth', 'verifyUserAccount', 'verifiedUserEmailIsConfirm', 'ch
                 Route::post('withdrawals/guarantee/store', 'mobile_withdrawals_guarantee_store')->name('mobile.withdrawals.guarantee.store');
                 Route::get('withdrawals/guarantee/show/{token}', 'mobile_withdrawals_guarantee_show')->name('mobile.withdrawals.guarantee.show');
             });
-            // Route de gestion caution
+            // Route de gestion crédit actif
         });
 
     }); 

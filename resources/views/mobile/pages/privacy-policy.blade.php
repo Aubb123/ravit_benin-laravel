@@ -65,7 +65,7 @@
                                 <td class="text-center"><span class="badge bg-success">Non</span></td>
                             </tr>
                             <tr>
-                                <td><i class="feather icon-shopping-bag me-1 text-primary"></i> Historique des commandes</td>
+                                <td><i class="feather icon-shopping-bag me-1 text-primary"></i> Mes commandes</td>
                                 <td>Suivi des commandes, gestion du crédit</td>
                                 <td class="text-center"><span class="badge bg-success">Non</span></td>
                             </tr>

@@ -84,11 +84,11 @@ class WithdrawalController extends Controller
         return view('mobile/pages/dashboard/gestions/pay/withdrawals/show', compact('withdrawal'));
     }
 
-    // Fonction de gestion de caution ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    ///////////////////// Fonction de gestion de caution ////////////////////////////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////// Fonction de gestion de caution ///////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////// Fonction de gestion de caution ///////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////////// Fonction de gestion de caution ///////////////////////////////
+    // Fonction de gestion de caution/crédit actif ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////// Fonction de gestion de caution/crédit actif ////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////// Fonction de gestion de caution/crédit actif ///////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////// Fonction de gestion de caution/crédit actif ///////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////// Fonction de gestion de caution/crédit actif ///////////////////////////////
     
     public function mobile_withdrawals_guarantee_index(): View
     {
@@ -126,7 +126,7 @@ class WithdrawalController extends Controller
 
         $amountToWithdraw = $request->amount; // Montant que l'utilisateur veut retirer
         $totalDue = get_totalAmountDue()['unpaidOrders']; // Montant qu'il doit
-        $caution = $user->caution_balance; // Solde de caution actuel
+        $caution = $user->caution_balance; // Solde du crédit actif actuel
 
         $remainingCaution = $caution - $amountToWithdraw;
 
@@ -159,11 +159,11 @@ class WithdrawalController extends Controller
                 return redirect()->route('mobile.withdrawals.guarantee.index')->with('success', 'Votre demande de retrait a été envoyée avec succès.');
             
             } else {
-                return redirect()->back()->with('error', 'Retrait refusé : la caution restante ne couvre plus le montant dû.');
+                return redirect()->back()->with('error', 'Retrait refusé : le crédit actif restante ne couvre plus le montant à payer.');
             }
         
         }else{
-            return redirect()->back()->with('error', "Solde insuffisant sur votre caution : $caution FCFA inférieur à $amountToWithdraw FCFA");
+            return redirect()->back()->with('error', "Solde insuffisant sur votre crédit actif : $caution FCFA inférieur à $amountToWithdraw FCFA");
         }
     }
 

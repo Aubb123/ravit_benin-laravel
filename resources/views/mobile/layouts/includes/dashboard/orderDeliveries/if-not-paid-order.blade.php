@@ -46,13 +46,13 @@
         <div class="card-header bg-info text-white">
             <h6 class="mb-0">
                 <i class="fa fa-credit-card me-2"></i>
-                Commande à crédit - Garantie par votre caution
+                Commande à crédit - Garantie par votre crédit actif
             </h6>
         </div>
         <div class="card-body">
             <div class="alert alert-info mb-0" role="alert">
                 <i class="fa fa-info-circle me-2"></i>
-                Cette commande n'a pas encore été payée intégralement et est garantie par votre caution. 
+                Cette commande n'a pas encore été payée intégralement et est garantie par votre crédit actif. 
             </div>
         </div>
     </div>
@@ -97,7 +97,7 @@
                     <hr>
                     <p class="mb-0">
                         <i class="fa fa-money-bill-wave me-1"></i>
-                        <strong>Tous les montants déjà payés vous seront intégralement remboursés sur votre caution.</strong>
+                        <strong>Tous les montants déjà payés vous seront intégralement remboursés sur votre crédit actif.</strong>
                     </p>
                 </div>
 
@@ -130,7 +130,7 @@
                             </tbody>
                             <tfoot class="table-success">
                                 <tr>
-                                    <th><i class="fa fa-wallet me-2"></i>Total remboursé sur votre caution :</th>
+                                    <th><i class="fa fa-wallet me-2"></i>Total remboursé sur votre crédit actif :</th>
                                     <th class="text-end">+ {{ number_format($totalRefund, 0, ',', ' ') }} FCFA</th>
                                 </tr>
                             </tfoot>
@@ -139,11 +139,11 @@
                 </div>
                 @endif
 
-                <!-- Impact sur la caution -->
+                <!-- Impact sur votre crédit actif -->
                 <div class="alert alert-light border" role="alert">
                     <h6 class="alert-heading">
                         <i class="fa fa-wallet me-2"></i>
-                        Impact sur votre caution
+                        Impact sur votre crédit actif
                     </h6>
                     <div class="row">
                         <div class="col-md-6">
@@ -169,7 +169,7 @@
         {{-- SCÉNARIO 2 : Statut différent de "pending" - Pénalités appliquées --}}
         @php
             $penaltyAmount = $product_amount_total * 0.10; // Pénalité de 10%
-            $totalCautionDeduction = $penaltyAmount + $perishableCost; // Total débité de la caution
+            $totalCautionDeduction = $penaltyAmount + $perishableCost; // Total débité du crédit actif
             $netCautionImpact = $totalCautionDeduction - $amountAlreadyPaid; // Impact net (débit - remboursement)
         @endphp
 
@@ -235,9 +235,9 @@
                     </div>
                     @endif
 
-                    <!-- Opérations sur la caution -->
+                    <!-- Opérations sur la caution/crédit actif -->
                     <div>
-                        <p class="mb-2"><strong><i class="fa fa-wallet text-primary me-2"></i>Opérations sur votre caution :</strong></p>
+                        <p class="mb-2"><strong><i class="fa fa-wallet text-primary me-2"></i>Opérations sur votre crédit actif :</strong></p>
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered">
                                 <tbody>
@@ -264,7 +264,7 @@
                                 </tbody>
                                 <tfoot class="table-primary">
                                     <tr>
-                                        <th><i class="fa fa-calculator me-2"></i>Impact net sur la caution</th>
+                                        <th><i class="fa fa-calculator me-2"></i>Impact net sur le crédit actif</th>
                                         <th class="text-end {{ $netCautionImpact > 0 ? 'text-danger' : 'text-success' }}">
                                             {{ $netCautionImpact > 0 ? '-' : '+' }} {{ number_format(abs($netCautionImpact), 0, ',', ' ') }} FCFA
                                         </th>
@@ -275,11 +275,11 @@
                     </div>
                 </div>
 
-                <!-- Impact sur la caution -->
+                <!-- Impact sur la caution/crédit actif -->
                 <div class="alert alert-light border" role="alert">
                     <h6 class="alert-heading">
                         <i class="fa fa-wallet me-2"></i>
-                        Impact sur votre caution
+                        Impact sur votre crédit actif
                     </h6>
                     <div class="row">
                         <div class="col-md-4">
@@ -293,7 +293,7 @@
                             </span>
                         </div>
                         <div class="col-md-4">
-                            <p class="mb-1"><strong>Nouvelle caution :</strong></p>
+                            <p class="mb-1"><strong>Nouvelle crédit actif :</strong></p>
                             <span class="badge bg-warning fs-6">{{ number_format(getUserAuth()->caution_balance - $netCautionImpact, 0, ',', ' ') }} FCFA</span>
                         </div>
                     </div>
@@ -314,11 +314,11 @@
                         </div>
                         @endif
                         <div class="col-md-{{ $deliveryAmountPaid > 0 ? '4' : '6' }}">
-                            <p class="mb-1 small text-muted">Débité de la caution</p>
+                            <p class="mb-1 small text-muted">Débité de votre crédit actif</p>
                             <h5 class="text-danger mb-0">{{ number_format($totalCautionDeduction, 0, ',', ' ') }} FCFA</h5>
                         </div>
                         <div class="col-md-{{ $deliveryAmountPaid > 0 ? '4' : '6' }}">
-                            <p class="mb-1 small text-muted">Remboursé sur la caution</p>
+                            <p class="mb-1 small text-muted">Remboursé sur votre crédit actif</p>
                             <h5 class="text-success mb-0">{{ number_format($amountAlreadyPaid, 0, ',', ' ') }} FCFA</h5>
                         </div>
                     </div>
@@ -447,7 +447,7 @@
                             $confirmMessage .= "Cette action va :\n";
                             $confirmMessage .= "✓ Annuler complètement votre commande\n";
                             if($totalRefund > 0) {
-                                $confirmMessage .= "✓ Rembourser " . number_format($totalRefund, 0, ',', ' ') . " FCFA sur votre caution\n";
+                                $confirmMessage .= "✓ Rembourser " . number_format($totalRefund, 0, ',', ' ') . " FCFA sur votre crédit actif\n";
                                 if($amountAlreadyPaid > 0) {
                                     $confirmMessage .= "  • Montant déjà payé : " . number_format($amountAlreadyPaid, 0, ',', ' ') . " FCFA\n";
                                 }
@@ -468,7 +468,7 @@
                         @if($totalRefund > 0)
                         <small class="d-block text-center text-success mb-3">
                             <i class="fa fa-check-circle me-1"></i>
-                            Remboursement : +{{ number_format($totalRefund, 0, ',', ' ') }} FCFA sur votre caution
+                            Remboursement : +{{ number_format($totalRefund, 0, ',', ' ') }} FCFA sur votre crédit actif
                         </small>
                         @else
                         <small class="d-block text-center text-success mb-3">
@@ -486,7 +486,7 @@
                                 $confirmMessage .= "❌ Vous perdrez les frais de livraison : " . number_format($deliveryAmountPaid, 0, ',', ' ') . " FCFA\n\n";
                             }
                             
-                            $confirmMessage .= "💳 DÉBITS DE VOTRE CAUTION :\n";
+                            $confirmMessage .= "💳 DÉBITS DE VOTRE CRÉDIT ACTIF :\n";
                             if($hasPerishableProducts) {
                                 $confirmMessage .= "  • Produits périssables : " . number_format($perishableCost, 0, ',', ' ') . " FCFA\n";
                             }
@@ -498,7 +498,7 @@
                                 $confirmMessage .= "  • Montant déjà payé : " . number_format($amountAlreadyPaid, 0, ',', ' ') . " FCFA\n\n";
                             }
                             
-                            $confirmMessage .= "📊 IMPACT NET SUR VOTRE CAUTION : ";
+                            $confirmMessage .= "📊 IMPACT NET SUR VOTRE CRÉDIT ACTIF : ";
                             $confirmMessage .= ($netCautionImpact > 0 ? "-" : "+") . number_format(abs($netCautionImpact), 0, ',', ' ') . " FCFA\n\n";
                             
                             $confirmMessage .= "Êtes-vous vraiment sûr de vouloir continuer ?";
@@ -513,7 +513,7 @@
                         
                         <small class="d-block text-center text-danger mb-3">
                             <i class="fa fa-warning me-1"></i>
-                            Impact net sur votre caution : {{ $netCautionImpact > 0 ? '-' : '+' }}{{ number_format(abs($netCautionImpact), 0, ',', ' ') }} FCFA
+                            Impact net sur votre crédit actif : {{ $netCautionImpact > 0 ? '-' : '+' }}{{ number_format(abs($netCautionImpact), 0, ',', ' ') }} FCFA
                         </small>
                     @endif
                 </form>

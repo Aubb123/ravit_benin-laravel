@@ -32,11 +32,11 @@ class DepositController extends Controller
         return view('mobile/pages/dashboard/gestions/pay/deposits/show', compact('deposit'));
     }
 
-    // Fonction de gestion de caution ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    ///////////////////// Fonction de gestion de caution ////////////////////////////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////// Fonction de gestion de caution ///////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////// Fonction de gestion de caution ///////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////////// Fonction de gestion de caution ///////////////////////////////
+    // Fonction de gestion de caution/crédit actif ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////// Fonction de gestion de caution/crédit actif ////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////// Fonction de gestion de caution/crédit actif ///////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////// Fonction de gestion de caution/crédit actif ///////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////// Fonction de gestion de caution/crédit actif ///////////////////////////////
    
     public function mobile_deposits_guarantee_index(): View
     {
@@ -77,7 +77,7 @@ class DepositController extends Controller
             try {
 
                 // Fonction de paiement
-                $description = 'Dépôt de caution par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
+                $description = 'Dépôt de crédit actif par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
                 $callbackUrl = route('mobile.deposits.guarantee.callback', ['token' => $token]);
                 $data = getPayment($validatedData, $description, $callbackUrl);
 
@@ -86,7 +86,7 @@ class DepositController extends Controller
                     'transaction_id' => $data['transaction_id'], // ID de la transaction FedaPay
                     'transaction_status' => 'pending', // Status en attente
                     'amount' => $validatedData['amount'],
-                    'destination' => 'caution',
+                    'destination' => 'caution/crédit actif',
                     'number_phone' => $validatedData['number_phone'],
                     'user_id' => $request->user()->id,
                     'payment_method_id' => $paymentMethod->id,
@@ -117,7 +117,7 @@ class DepositController extends Controller
 
                 // Enlever + devant le numéro de téléphone // Exemple: +2290100000000 => 2290100000000
                 $cleanPhone = ltrim($validatedData['number_phone'], '+');
-                // $description = 'Dépôt de caution par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
+                // $description = 'Dépôt de crédit actif par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
                 $description = 'Dépôt Deposit_Token: ' . $token; 
 
                 $transid = mtnBeninCharge($cleanPhone, $validatedData['amount'], $description, 'XOF');
@@ -200,7 +200,7 @@ class DepositController extends Controller
                     'updated_at' => getDateTime(),
                 ]);
 
-                return redirect()->route('mobile.deposits.guarantee.show', $deposit->token)->with('success', 'Paiement effectué avec succès ! Votre caution a été créditée.');
+                return redirect()->route('mobile.deposits.guarantee.show', $deposit->token)->with('success', 'Paiement effectué avec succès ! Votre crédit actif a été créditée.');
 
             } else {
                 // Paiement échoué ou annulé
@@ -268,7 +268,7 @@ class DepositController extends Controller
             // Supprimer toute session existante de ''session_payment''
             session()->forget('session_payment');
 
-            return redirect()->route('mobile.deposits.guarantee.show', $deposit->token)->with('success', 'Paiement confirmé avec succès ! Votre caution a été créditée.');
+            return redirect()->route('mobile.deposits.guarantee.show', $deposit->token)->with('success', 'Paiement confirmé avec succès ! Votre crédit actif a été créditée.');
 
         } else if($check->status == 'PENDING') { // PAIEMENT EN ATTENTE 
 

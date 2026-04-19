@@ -36,7 +36,7 @@
                 <div class="d-flex justify-content-center gap-1 flex-wrap">
                     <a href="{{ route('mobile.guarantee.navigation_bar') }}">
                         <small class="badge bg-success bg-opacity-10 text-success" style="font-size: 0.55rem;">
-                            Caution: {{getUserAuth()->caution_balance}} FCFA
+                            Crédit actif: {{getUserAuth()->caution_balance}} FCFA
                         </small>
                     </a>
                     {{--<small class="badge bg-primary bg-opacity-10" style="font-size: 0.55rem;">
@@ -44,7 +44,7 @@
                     </small>--}}
                     <a href="{{ route('mobile.orders.notpaid') }}">
                         <small class="badge bg-danger bg-opacity-10 text-danger" style="font-size: 0.55rem;">
-                            Dû: {{ get_totalAmountDue()['unpaidOrders'] }} FCFA
+                            A payer: {{ get_totalAmountDue()['unpaidOrders'] }} FCFA
                         </small>
                     </a>
                 </div>

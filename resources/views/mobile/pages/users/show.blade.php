@@ -152,7 +152,7 @@
                         <div class="card border-danger">
                             <div class="card-body text-center">
                                 <i class="fas fa-exclamation-triangle text-danger fs-3 mb-2"></i>
-                                <h6 class="card-title">Montant dû</h6>
+                                <h6 class="card-title">Montant à payer</h6>
                                 <h5 class="text-danger">{{ get_totalAmountDue()['unpaidOrders'] }} FCFA</h5>
                             </div>
                         </div>

@@ -6,7 +6,7 @@
 
 @section('content')
 
-    <h4>Gestion caution</h4>
+    <h4>Gestion crédit actif</h4>
 
     @include('mobile/layouts/includes/dashboard/gestions/guarantee/box-guarantee')
 
@@ -100,7 +100,7 @@
 
         <a href="{{ route('mobile.deposits.guarantee.create') }}" class="dz-add-box">
             <i class="fi fi-rr-add me-2"></i>
-            <span>Recharger ma caution</span>
+            <span>Recharger mon crédit actif</span>
             <i class="feather icon-chevron-right"></i>
         </a>
 

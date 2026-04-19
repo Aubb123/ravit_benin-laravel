@@ -311,7 +311,7 @@ class DashboardController extends Controller
                         return isset($product['productData']['is_perishable']) && $product['productData']['is_perishable'] == 1;
                     });
                     
-                    // Calcul du coût des produits périssables à débiter de la caution
+                    // Calcul du coût des produits périssables à débiter de la caution/crédit actif
                     $perishableCostToDebit = 0;
 
                     // Vérification de la présence des produits périssables
@@ -612,19 +612,19 @@ class DashboardController extends Controller
             return redirect()->back()->with('error', 'Cette commande est déjà entièrement payée.');
         }
 
-        // Paiement via caution
-        // Paiement via caution
-        // Paiement via caution
-        // Paiement via caution
-        // Paiement via caution
-        // Paiement via caution
-        // Paiement via caution
-        // Paiement via caution
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
+        // Paiement via caution/crédit actif
         if($paymentMethodId === 1){
 
             // Vérifier le solde selon le moyen de paiement
-            if ($requestedAmount > $user->caution_balance) { // Cette condition ne doit jamais être vraie, aucune commande ne peut etre passer sans la caution suffisante
-                return redirect()->back()->with('error', 'Caution insuffisante. Votre caution actuelle est de ' . $user->caution_balance . ' FCFA.');
+            if ($requestedAmount > $user->caution_balance) { // Cette condition ne doit jamais être vraie, aucune commande ne peut etre passer sans la caution suffisante / crédit actif suffisant
+                return redirect()->back()->with('error', 'Crédit actif insuffisante. Votre crédit actif actuelle est de ' . $user->caution_balance . ' FCFA.');
             }
             
             // Mettre à jour le solde de l'utilisateur
@@ -799,7 +799,7 @@ class DashboardController extends Controller
 
                 // Enlever + devant le numéro de téléphone // Exemple: +2290100000000 => 2290100000000
                 $cleanPhone = ltrim($validatedData['number_phone'], '+');
-                // $description = 'Dépôt de caution par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
+                // $description = 'Dépôt de crédit actif par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
                 $description = 'Paiement de commande: ' . $token; 
 
                 $transid = mtnBeninCharge($cleanPhone, $validatedData['amount'], $description, 'XOF');
@@ -1068,7 +1068,7 @@ class DashboardController extends Controller
 
         // Si le revenu a déjà été utilisé
         if($income->is_used){
-            return redirect()->back()->with('info', 'Ce revenu a déjà été utilisé pour alimenter votre solde principale.');
+            return redirect()->back()->with('info', 'Ce revenu a déjà été utilisé pour alimenter votre solde.');
         }
 
         // Vérifier si le revenu est validé
@@ -1109,7 +1109,7 @@ class DashboardController extends Controller
             $income->updated_at = getDateTime();
             $income->save();
 
-            return redirect()->back()->with('success', 'Le montant de ' . $income->earnings . ' FCFA a été ajouté à votre solde principale avec succès.');
+            return redirect()->back()->with('success', 'Le montant de ' . $income->earnings . ' FCFA a été ajouté à votre solde avec succès.');
         }
 
         if($firstDelivery && $firstDelivery->order_status == 'cancel'){

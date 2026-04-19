@@ -147,7 +147,7 @@
                         Mode de remboursement
                     </h6>
                     <p class="mb-0">
-                        Le remboursement sera effectué sur votre caution
+                        Le remboursement sera effectué sur votre crédit actif
                     </p>
                 </div>
                 @else
@@ -502,7 +502,7 @@
                                 if($deliveryAmountPaid > 0) {
                                     $confirmMessage .= "  • Frais de livraison : " . number_format($deliveryAmountPaid, 0, ',', ' ') . " FCFA\n";
                                 }
-                                $confirmMessage .= "\n💳 Mode de remboursement : Caution\n";
+                                $confirmMessage .= "\n💳 Mode de remboursement : Crédit actif\n";
                             }
                             $confirmMessage .= "\nÊtes-vous sûr de vouloir continuer ?";
                         @endphp

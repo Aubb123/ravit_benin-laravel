@@ -5,11 +5,11 @@
 @endsection
 
 @section('content')
-    {{-- Gestion des Dûs --}}
+    {{-- Gestion des montants à payer --}}
     @include('mobile/layouts/includes/dashboard/gestions/du/box-du')
 
 
-    {{-- Caution --}}
+    {{-- Caution/crédit actif --}}
     @include('mobile/layouts/includes/dashboard/gestions/guarantee/box-guarantee')
 
     {{-- Solde du compte principal --}}

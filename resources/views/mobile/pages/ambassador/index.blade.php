@@ -33,11 +33,11 @@
                         <div class="dz-icon style-2 icon-fill bg-primary me-3">
                             <i class="fi fi-rr-users font-24 text-white"></i>
                         </div>
-                        <h5 class="mb-0 text-primary font-w600">🤝 Devenir Partenaire</h5>
+                        <h5 class="mb-0 text-primary font-w600">🤝 Devenir ambassadeur</h5>
                     </div>
                     
                     <p class="mb-3" style="font-size: 14px; line-height: 1.6; color: #666;">
-                        En tant que <strong>partenaire</strong>, vous bénéficiez d'un <strong>lien de parrainage personnel</strong> que vous pouvez partager avec vos amis, votre famille et vos connaissances.
+                        En tant que <strong>ambassadeur</strong>, vous bénéficiez d'un <strong>lien de parrainage personnel</strong> que vous pouvez partager avec vos amis, votre famille et vos connaissances.
                     </p>
                     
                     <div class="bg-light p-3 rounded mb-3">
@@ -57,7 +57,7 @@
                     
                     <a href="{{ route('mobile.dashboard.affiliates') }}" class="btn btn-primary btn-lg btn-block" style="text-transform: none;">
                         <i class="fi fi-rr-rocket-launch me-2"></i>
-                        DEVENIR PARTENAIRE
+                        DEVENIR AMBASSADEUR
                         <br>
                         <small style="font-size: 12px; opacity: 0.9;">Commencez à gagner dès maintenant</small>
                     </a>
@@ -114,11 +114,11 @@
                         <div class="dz-icon style-2 icon-fill bg-warning me-3">
                             <i class="fi fi-rr-chart-line-up font-24 text-white"></i>
                         </div>
-                        <h5 class="mb-0 text-warning font-w600">💎 Devenir Investisseur</h5>
+                        <h5 class="mb-0 text-warning font-w600">💎 Devenir Partenaire actif</h5>
                     </div>
                     
                     <p class="mb-3" style="font-size: 14px; line-height: 1.6; color: #666;">
-                        Participez au développement de notre entreprise en devenant <strong>investisseur</strong>. Investissez dans notre structure et bénéficiez d'un <strong>retour sur capital attractif</strong>.
+                        Participez au développement de notre entreprise en devenant <strong>partenaire actif</strong>. Investissez dans notre structure et bénéficiez d'un <strong>retour sur capital attractif</strong>.
                     </p>
                     
                     <div class="bg-light p-3 rounded mb-3">
@@ -139,7 +139,7 @@
                     
                     <a href="{{ route('mobile.become.financiers.index') }}" class="btn btn-warning btn-lg btn-block text-white" style="text-transform: none;">
                         <i class="fi fi-rr-money-bill-wave me-2"></i>
-                        DEVENIR INVESTISSEUR
+                        DEVENIR PARTENAIRE ACTIF
                         <br>
                         <small style="font-size: 12px; opacity: 0.9;">Faites fructifier votre capital</small>
                     </a>

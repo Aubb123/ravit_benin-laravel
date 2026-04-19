@@ -15,7 +15,7 @@
                     </div>
                     <div class="list-content">
                         <h6 class="title">{{ Str::limit($blog->title, 50) }}</h6>
-                        <span class="dz-text">{{ Str::limit($blog->content, 100) }}</span>
+                        <span class="dz-text">{!! Str::limit($blog->content, 100) !!}</span>
                         <div class="dz-status">
                             <span class="item-time">
                                 <i class="feather icon-clock me-1"></i>

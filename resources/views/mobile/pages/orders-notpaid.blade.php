@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    {{-- Gestion des Dûs --}}
+    {{-- Gestion des montants à payer --}}
     @include('mobile/layouts/includes/dashboard/gestions/du/box-du')
 
     <!-- Onglets modernes -->

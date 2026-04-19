@@ -51,14 +51,14 @@ class PaymentController extends Controller
             return redirect()->route('mobile.payments.pay_now'); 
         }
 
-        // === VÉRIFICATIONS DE CAUTION ===
+        // === VÉRIFICATIONS DE CAUTION/CRÉDIT ACTIF ===
         $user = $request->user();
         $currentOrderAmount = calculateOrderTotalWithDelivery($orders)['currentOrderAmount'];
         
-        // 1ère vérification : L'utilisateur a-t-il une caution suffisante ?
+        // 1ère vérification : L'utilisateur a-t-il une caution/crédit actif suffisante ?
         if ($user->caution_balance < $currentOrderAmount) {
 
-            return redirect()->back()->with('info', "Votre caution actuelle ({$user->caution_balance} FCFA) est insuffisante pour cette commande ({$currentOrderAmount} FCFA). Veuillez recharger votre caution avant de commander.");
+            return redirect()->back()->with('info', "Votre crédit actif actuelle ({$user->caution_balance} FCFA) est insuffisante pour cette commande ({$currentOrderAmount} FCFA). Veuillez recharger votre crédit actif avant de commander.");
 
         }
         
@@ -71,7 +71,7 @@ class PaymentController extends Controller
         if ($totalAfterNewOrder > $user->caution_balance) {
             $remainingCapacity = $user->caution_balance - $unpaidOrdersSum;
 
-            return redirect()->back()->with('warning', "Vous avez {$unpaidOrdersSum} FCFA en commandes non payées. Votre capacité restante est de {$remainingCapacity} FCFA, mais cette commande coûte {$currentOrderAmount} FCFA. Veuillez compléter votre caution ou payer vos commandes en cours.");
+            return redirect()->back()->with('warning', "Vous avez {$unpaidOrdersSum} FCFA en commandes non payées. Votre capacité restante est de {$remainingCapacity} FCFA, mais cette commande coûte {$currentOrderAmount} FCFA. Veuillez compléter votre crédit actif ou payer vos commandes en cours.");
         }
 
         // === FIN DES VÉRIFICATIONS ===
@@ -152,7 +152,7 @@ class PaymentController extends Controller
 
     public function mobile_payments_pay_now(Request $request)
     {
-        // Récupérer les méthodes de paiement actives dont id == 1 (Caution) ou id == 3 (MTN Mobile Money)
+        // Récupérer les méthodes de paiement actives dont id == 1 (Caution/crédit actif) ou id == 3 (MTN Mobile Money)
         $paymentMethods = PaymentMethod::where('is_active', true)->whereIn('id', [1, 3])->orderBy('id', 'desc')->get();
         $orderData = session('order_data');
         $orders = session('orders');
@@ -321,7 +321,7 @@ class PaymentController extends Controller
 
             // Enlever + devant le numéro de téléphone // Exemple: +2290100000000 => 2290100000000
             $cleanPhone = ltrim($validatedData['number_phone'], '+');
-            // $description = 'Dépôt de caution par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
+            // $description = 'Dépôt de caution/crédit actif par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
             $description = 'Paiement de commande: ' . $token; 
 
             $transid = mtnBeninCharge($cleanPhone, $validatedData['amount'], $description, 'XOF');
@@ -341,23 +341,23 @@ class PaymentController extends Controller
 
         }
 
-        // Paiement via Caution
+        // Paiement via Caution/crédit actif
         if($paymentMethod->id == 1){
             
-            // === VÉRIFICATIONS DE CAUTION ===
+            // === VÉRIFICATIONS DE CAUTION/crédit actif ===
 
                 $user = $request->user();
                 $currentOrderAmount = calculateOrderTotalWithDelivery($orders)['currentOrderAmount'];
 
-                // 1ère vérification : L'utilisateur a-t-il une caution suffisante ?
+                // 1ère vérification : L'utilisateur a-t-il une caution/crédit actif suffisante ?
                 if ($user->caution_balance < $currentOrderAmount) {
-                    return redirect()->back()->with('error', 'Caution insuffisante. Veuillez recharger votre caution.');
+                    return redirect()->back()->with('error', 'Crédit actif insuffisant. Veuillez recharger votre crédit actif, si votre première commande veillez payer avec la méthode MTN Mobile Money afin d\'activer votre crédit actif.');
                 }
 
                 // 2ème vérification : Vérifier les commandes en cours non payées // Toutes les commandes non payées (pending, en cours)
                 $unpaidOrdersSum = (int) get_totalAmountDue()['unpaidOrders'];
 
-                // Retirer le montant due de la caution actuelle
+                // Retirer le montant due de la caution/crédit actif actuelle
                 $reste = $user->caution_balance - $unpaidOrdersSum;
             
             // === FIN DES VÉRIFICATIONS ===
@@ -428,13 +428,13 @@ class PaymentController extends Controller
                     
                 }
 
-                // Enregistrer la transaction de paiement via caution
+                // Enregistrer la transaction de paiement via crédit actif
                 do { $token = Str::random(10);
                 } while (Transaction::where('token', $token)->exists());
 
                 Transaction::create([
                     'user_id' => $order->user->id,
-                    'payment_method_id' => $paymentMethod->id, // Caution
+                    'payment_method_id' => $paymentMethod->id, // crédit actif
                     'order_id' => $order->id,
                     'transaction_id' => null,
                     'transaction_status' => 'success',
@@ -447,7 +447,7 @@ class PaymentController extends Controller
                     'updated_at' => getDateTime(),
                 ]);
 
-                // Défalquer le montant de la commande de la caution de l'utilisateur
+                // Défalquer le montant de la commande de la crédit actif de l'utilisateur
                 $user->decrement('caution_balance', calculateOrderTotalWithDelivery($orders)['currentOrderAmount']);
                 $user->updated_at = getDateTime();
                 $user->save();
@@ -480,7 +480,7 @@ class PaymentController extends Controller
                 
             }else{
                 $remainingCapacity = $user->caution_balance - $unpaidOrdersSum;
-                return redirect()->back()->with('warning', "Vous avez {$unpaidOrdersSum} FCFA en commandes non payées. Votre capacité restante est de {$remainingCapacity} FCFA, mais cette commande coûte {$currentOrderAmount} FCFA. Veuillez compléter votre caution ou payer vos commandes en cours.");
+                return redirect()->back()->with('warning', "Vous avez {$unpaidOrdersSum} FCFA en commandes non payées. Votre capacité restante est de {$remainingCapacity} FCFA, mais cette commande coûte {$currentOrderAmount} FCFA. Veuillez compléter votre crédit actif ou payer vos commandes en cours.");
             }
 
 
@@ -617,7 +617,7 @@ class PaymentController extends Controller
 
                 // Enregistrer la transaction
                 // Enregistrer la transaction dans la base de données car ce paiement est considérer comme un paiement officiel
-                // Du coup un depot de caution sera enregistré
+                // Du coup un depot de crédit actif sera enregistré
                 $pendingTransaction = session('pending_transaction');
                 if ($pendingTransaction) {
                     $pendingTransaction->amount = $newPaidAmount;
@@ -958,7 +958,7 @@ class PaymentController extends Controller
 
                 // Enlever + devant le numéro de téléphone // Exemple: +2290100000000 => 2290100000000
                 $cleanPhone = ltrim($validatedData['number_phone'], '+');
-                // $description = 'Dépôt de caution par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
+                // $description = 'Dépôt de crédit actif par ' . getUserAuth()->fullname . ' - Deposit_Token: ' . $token;
                 $description = 'Paiement de commande: ' . $token; 
 
                 $transid = mtnBeninCharge($cleanPhone, $validatedData['amount'], $description, 'XOF');
@@ -976,29 +976,25 @@ class PaymentController extends Controller
                     return redirect()->back()->with('error', 'Erreur lors de l\'initiation du paiement MTN. Veuillez réessayer.');
                 }
 
-            }elseif($paymentMethod->id == 1){ // Caution
+            }elseif($paymentMethod->id == 1){ // crédit actif
                 
                 $orders = session('orders');
                 $orderData = session('order_data');
                 
-                // dd($orders, $orderData);
-                
-                // dd('caution', $var1, $orders, $var3);
-                
-                // === VÉRIFICATIONS DE CAUTION ===
+                // === VÉRIFICATIONS DE CRÉDIT ACTIF ===
 
                     $user = $request->user();
                     $currentOrderAmount = $orders['totalPrice'];
 
-                    // 1ère vérification : L'utilisateur a-t-il une caution suffisante ?
+                    // 1ère vérification : L'utilisateur a-t-il une crédit actif suffisante ?
                     if ($user->caution_balance < $currentOrderAmount) {
-                        return redirect()->back()->with('error', 'Caution insuffisante. Veuillez recharger votre caution.');
+                        return redirect()->back()->with('error', 'Crédit actif insuffisant. Veuillez recharger votre crédit actif, si votre première commande veillez payer avec la méthode MTN Mobile Money afin d\'activer votre crédit actif.');
                     }
 
                     // 2ème vérification : Vérifier les commandes en cours non payées // Toutes les commandes non payées (pending, en cours)
                     $unpaidOrdersSum = (int) get_totalAmountDue()['unpaidOrders'];
 
-                    // Retirer le montant due de la caution actuelle
+                    // Retirer le montant due au crédit actif actuelle
                     $reste = $user->caution_balance - $unpaidOrdersSum;
                 
                 // === FIN DES VÉRIFICATIONS ===
@@ -1069,13 +1065,13 @@ class PaymentController extends Controller
                         
                     }
 
-                    // Enregistrer la transaction de paiement via caution
+                    // Enregistrer la transaction de paiement via caution/crédit actif
                     do { $token = Str::random(10);
                     } while (Transaction::where('token', $token)->exists());
 
                     Transaction::create([
                         'user_id' => $order->user->id,
-                        'payment_method_id' => $paymentMethod->id, // Caution
+                        'payment_method_id' => $paymentMethod->id, // Caution / crédit actif
                         'order_id' => $order->id,
                         'transaction_id' => null,
                         'transaction_status' => 'success',
@@ -1088,7 +1084,7 @@ class PaymentController extends Controller
                         'updated_at' => getDateTime(),
                     ]);
 
-                    // Défalquer le montant de la commande de la caution de l'utilisateur
+                    // Défalquer le montant de la commande du crédit actif de l'utilisateur
                     $user->decrement('caution_balance', $orders['totalPrice']);
                     $user->updated_at = getDateTime();
                     $user->save();
@@ -1121,7 +1117,7 @@ class PaymentController extends Controller
                     
                 }else{
                     $remainingCapacity = $user->caution_balance - $unpaidOrdersSum;
-                    return redirect()->back()->with('warning', "Vous avez {$unpaidOrdersSum} FCFA en commandes non payées. Votre capacité restante est de {$remainingCapacity} FCFA, mais cette commande coûte {$currentOrderAmount} FCFA. Veuillez compléter votre caution ou payer vos commandes en cours.");
+                    return redirect()->back()->with('warning', "Vous avez {$unpaidOrdersSum} FCFA en commandes non payées. Votre capacité restante est de {$remainingCapacity} FCFA, mais cette commande coûte {$currentOrderAmount} FCFA. Veuillez compléter votre crédit actif ou payer vos commandes en cours.");
                 }
 
 
@@ -1290,7 +1286,7 @@ class PaymentController extends Controller
                     'updated_at' => getDateTime(),
                 ]);
 
-                // Ajouter le montant payé à la caution du client
+                // Ajouter le montant payé au crédit actif du client
                 $user = $order->user;
                 $user->increment('caution_balance', $newPaidAmount);
                 $user->updated_at = getDateTime();
